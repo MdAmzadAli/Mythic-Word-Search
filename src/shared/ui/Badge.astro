@@ -1,0 +1,27 @@
+---
+/**
+ * Generic, game-agnostic primitive — project-constraints.md §3. `color` is an arbitrary CSS color
+ * VALUE, not a domain enum — this is what lets word-search's TierBadge pass a real tier color
+ * (config/tiers.ts, per blueprint.md §7.1) without Badge knowing what a "tier" is.
+ */
+
+interface Props {
+  color?: string;
+  glow?: boolean;
+  class?: string;
+}
+
+const { color, glow = false, class: className = "" } = Astro.props;
+
+const style = color
+  ? `color: ${color}; border-color: color-mix(in oklch, ${color} 50%, transparent);` +
+    (glow ? ` box-shadow: 0 0 12px color-mix(in oklch, ${color} 45%, transparent);` : "")
+  : undefined;
+---
+
+<span
+  class:list={["inline-flex items-center gap-1.5 rounded-badge px-2.5 py-1 text-xs font-medium border border-border", className]}
+  style={style}
+>
+  <slot />
+</span>

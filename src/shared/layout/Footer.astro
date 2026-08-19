@@ -1,0 +1,54 @@
+---
+/**
+ * Generic, game-AWARE — architecture-multigame-structure.md §3.2. Iterates over games.ts for the
+ * "more games" block; never imports from a specific game's folder. Static page links match the
+ * launch checklist (project-constraints.md §7).
+ */
+
+import { games } from "@shared/config/games";
+import { site } from "@shared/config/site";
+
+const discoverableGames = games.filter((g) => g.status !== "deprecated");
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-border mt-12">
+  <div class="mx-auto max-w-5xl px-4 py-8 grid gap-8 sm:grid-cols-3 text-sm">
+    <div>
+      <p class="font-display text-text">{site.name}</p>
+      <p class="text-text-muted mt-1">{site.tagline}</p>
+    </div>
+
+    {discoverableGames.length > 0 && (
+      <nav aria-label="More games">
+        <p class="text-text-muted uppercase tracking-wide text-xs mb-2">More Games</p>
+        <ul class="space-y-1">
+          {discoverableGames.map((game) => (
+            <li>
+              <a href={game.homeUrl} class="text-text hover:text-accent">
+                {game.name}
+                {game.status === "coming-soon" && <span class="text-text-muted"> (Coming Soon)</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+
+    <nav aria-label="Site">
+      <p class="text-text-muted uppercase tracking-wide text-xs mb-2">Site</p>
+      <ul class="space-y-1">
+        <li><a href="/about" class="text-text hover:text-accent">About</a></li>
+        <li><a href="/privacy" class="text-text hover:text-accent">Privacy Policy</a></li>
+        <li><a href="/terms" class="text-text hover:text-accent">Terms &amp; Conditions</a></li>
+        <li><a href="/contact" class="text-text hover:text-accent">Contact Us</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="border-t border-border">
+    <p class="mx-auto max-w-5xl px-4 py-4 text-xs text-text-muted">
+      &copy; {year} {site.name}. All rights reserved.
+    </p>
+  </div>
+</footer>

@@ -1,0 +1,47 @@
+/*
+ * Core, project-wide design tokens — Mythic Adventure theme.
+ * Per project-constraints.md §4: dark is the DEFAULT/primary theme, not an opt-in override.
+ * These values ARE the dark theme, declared unconditionally in :root.
+ * The light-mode override lives in light.css.
+ *
+ * Board accent tokens (--board-*) and tier tokens (--tier-*) are NOT here — they're game-owned,
+ * see games/word-search/styles/board-tokens.css and the flagged decision at the top of this response.
+ */
+
+@import "tailwindcss";
+
+@theme {
+  /* Color tokens */
+  --color-bg: #10131c;
+  --color-surface: #1a1e2c;
+  --color-accent: #e8a23d;
+  --color-text: #f4f1ea;
+  --color-text-muted: #a8a4b8;
+  --color-border: #2c2f42;
+
+  /* Typography — placeholder families, swap for the licensed/self-hosted variable fonts
+     referenced in project-constraints.md §4 ("one distinctive display font + one clean body font") */
+  --font-display: "Cinzel", ui-serif, serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Radii */
+  --radius-card: 0.75rem;
+  --radius-badge: 9999px;
+
+  /* Shadows */
+  --shadow-card: 0 4px 16px rgb(0 0 0 / 0.35);
+  --shadow-glow-accent: 0 0 24px color-mix(in oklch, var(--color-accent) 55%, transparent);
+}
+
+/* Manual (non-OS-driven) light/dark toggle, per project-constraints.md §4 ("Toggle persisted per user").
+   Tailwind's default `dark:` variant follows prefers-color-scheme; we override it to follow
+   the `data-theme` attribute set by the toggle instead. */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+:root {
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}

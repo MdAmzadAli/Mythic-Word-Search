@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mythic-word-search",
+  "compatibility_date": "2026-08-01",
+  "pages_build_output_dir": "dist",
+
+  // Single shared D1 database, namespaced tables — architecture-multigame-structure.md §4.
+  // Binding name "DB" is what functions/api/**/*.ts will reference via context.env.DB.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mythic-db",
+      "database_id": "REPLACE_WITH_REAL_D1_DATABASE_ID"
+    }
+  ]
+}

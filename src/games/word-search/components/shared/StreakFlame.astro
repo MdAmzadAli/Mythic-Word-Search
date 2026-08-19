@@ -1,0 +1,21 @@
+---
+/**
+ * word-search-owned composed component — homepage/board-page streak display, per blueprint.md §4
+ * ("Global streak/day counter if user has played before"). Renders nothing at 0 — project-constraints.md
+ * §2 Content handling ("handle empty states... no streak").
+ */
+
+interface Props {
+  streak: number;
+}
+
+const { streak } = Astro.props;
+---
+
+{streak > 0 && (
+  <span class="inline-flex items-center gap-1 text-sm font-medium text-accent" aria-live="polite">
+    <span aria-hidden="true">🔥</span>
+    <span class="tabular-nums">{streak}</span>
+    <span class="text-text-muted font-normal">day streak</span>
+  </span>
+)}

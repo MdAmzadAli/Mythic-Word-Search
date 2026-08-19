@@ -1,0 +1,53 @@
+---
+/**
+ * Root page wrapper — every page renders through this. Imports shared/styles/theme.css + light.css
+ * ONCE, globally, per architecture-multigame-structure.md §6 (core tokens global; per-game
+ * stylesheets like board-tokens.css/animations.css are never imported here).
+ */
+
+import "@shared/styles/theme.css";
+import "@shared/styles/light.css";
+import { ClientRouter } from "astro:transitions";
+import SEOHead, { type SEOHeadProps } from "@shared/components/SEOHead.astro";
+import SkipLink from "./SkipLink.astro";
+import Header from "./Header.astro";
+import Footer from "./Footer.astro";
+import { site } from "@shared/config/site";
+
+interface Props {
+  seo: SEOHeadProps;
+  /** Passed straight through to Header — looked up against games.ts, per architecture doc §3.2. */
+  activeGameSlug?: string;
+}
+
+const { seo, activeGameSlug } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10131c" />
+    <link rel="icon" href={site.favicon} />
+    <SEOHead {...seo} />
+    <ClientRouter />
+    <script is:inline>
+      // Runs before paint — avoids a flash of the wrong theme. Reads the persisted choice
+      // (project-constraints.md §4: "Toggle persisted per user") before light.css's override
+      // would otherwise apply a beat late.
+      try {
+        const stored = localStorage.getItem("mythic_theme");
+        if (stored === "light") document.documentElement.setAttribute("data-theme", "light");
+      } catch {}
+    </script>
+  </head>
+  <body class="bg-bg text-text font-body min-h-screen flex flex-col">
+    <SkipLink />
+    <Header activeGameSlug={activeGameSlug} />
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,32 @@
+---
+/**
+ * Icon-only button — `ariaLabel` is REQUIRED (not optional), per project-constraints.md §2
+ * ("icon-only buttons need aria-label"). Generic, game-agnostic — project-constraints.md §3.
+ */
+
+interface Props {
+  ariaLabel: string;
+  href?: string;
+  type?: "button" | "submit";
+  class?: string;
+}
+
+const { ariaLabel, href, type = "button", class: className = "" } = Astro.props;
+
+const classes =
+  `inline-flex items-center justify-center h-10 w-10 rounded-card text-text ` +
+  `hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ` +
+  `focus-visible:outline-accent ${className}`;
+---
+
+{
+  href ? (
+    <a href={href} class={classes} aria-label={ariaLabel}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class={classes} aria-label={ariaLabel}>
+      <slot />
+    </button>
+  )
+}

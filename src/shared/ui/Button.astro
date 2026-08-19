@@ -1,0 +1,56 @@
+---
+/**
+ * Generic, game-agnostic primitive — project-constraints.md §3 ("ui/ components must have zero
+ * knowledge of game concepts... pass generic variant/color props instead").
+ * Renders as <a> when `href` is given (navigation), <button> otherwise (action) — per
+ * project-constraints.md §2 Accessibility ("<button> for actions, <a>/<Link> for navigation").
+ *
+ * Uses Tailwind v4's auto-generated utilities (bg-accent, rounded-card, etc.) from the --color-*/
+ * --radius-*/--shadow-*/--font-* namespaces declared in shared/styles/theme.css's @theme block —
+ * not arbitrary-value syntax, since these tokens are already registered there.
+ */
+
+interface Props {
+  variant?: "primary" | "secondary" | "ghost";
+  href?: string;
+  type?: "button" | "submit" | "reset";
+  disabled?: boolean;
+  ariaLabel?: string;
+  class?: string;
+}
+
+const {
+  variant = "primary",
+  href,
+  type = "button",
+  disabled = false,
+  ariaLabel,
+  class: className = "",
+} = Astro.props;
+
+const base =
+  "inline-flex items-center justify-center gap-2 rounded-card px-4 py-2.5 " +
+  "font-body font-medium transition-[transform,opacity] duration-150 " +
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 " +
+  "focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-50";
+
+const variants: Record<string, string> = {
+  primary: "bg-accent text-bg hover:opacity-90 active:scale-[0.98]",
+  secondary: "bg-surface text-text border border-border hover:bg-border/40",
+  ghost: "bg-transparent text-text hover:bg-surface",
+};
+
+const classes = `${base} ${variants[variant]} ${className}`;
+---
+
+{
+  href ? (
+    <a href={href} class={classes} aria-label={ariaLabel}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class={classes} disabled={disabled} aria-label={ariaLabel}>
+      <slot />
+    </button>
+  )
+}

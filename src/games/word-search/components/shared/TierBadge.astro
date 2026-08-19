@@ -1,0 +1,26 @@
+---
+/**
+ * word-search-owned composed component. Tier color comes from config/tiers.ts's real `color`
+ * value (blueprint.md §7.1 — resolved decision, see PROJECT_TODO.md's Completed section) and is
+ * applied inline via Badge's `color` prop — never a --tier-* CSS token.
+ */
+
+import Badge from "@shared/ui/Badge.astro";
+import { tiers } from "@word-search/config/tiers";
+
+interface Props {
+  tierId: string;
+}
+
+const { tierId } = Astro.props;
+const tier = tiers.find((t) => t.id === tierId);
+
+if (!tier) {
+  throw new Error(`TierBadge: unknown tierId "${tierId}" — check config/tiers.ts`);
+}
+---
+
+<Badge color={tier.color} glow={tier.glow}>
+  {tier.shimmer && <span aria-hidden="true">✦</span>}
+  {tier.label}
+</Badge>

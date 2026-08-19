@@ -1,0 +1,19 @@
+/*
+ * Word-search-owned tokens: board accents + tier visual tokens.
+ * Deliberately PLAIN CSS custom properties, not inside a Tailwind @theme block — see the
+ * "Board/tier tokens" flag at the top of this response for why. Imported only within
+ * word-search's own layout/view entry points (architecture-multigame-structure.md §6),
+ * never globally.
+ */
+
+:root {
+  /* Board accents — one var per board, per project-constraints.md §4 */
+  --board-ember: #e0562a;      /* Ember Trial — fire tones */
+  --board-tide: #2f8fc4;       /* Tidewhisper — blues/teals */
+  --board-grove: #4f9d6e;      /* Moonlit Grove — greens/purples */
+  --board-starfall: #3a4fb8;   /* Starfall Ruins — deep blue/gold */
+
+  /* NOTE: tier colors intentionally do NOT live here as CSS custom properties. Per blueprint.md
+     §7.1, tier color lives directly on each tier object in config/tiers.ts and is applied inline
+     by the rendering component. Do not reintroduce a --tier-* block in this file. */
+}

@@ -1,0 +1,13 @@
+---
+import PageShell from "@shared/layout/PageShell.astro";
+import HowToPlayView from "@word-search/components/views/HowToPlayView.astro";
+
+const seo = {
+  title: "How to Play",
+  description: "Learn how to play Mythic Word Search: find every word, reveal a hidden creature, and earn a rarity tier.",
+};
+---
+
+<PageShell seo={seo} activeGameSlug="word-search">
+  <HowToPlayView />
+</PageShell>

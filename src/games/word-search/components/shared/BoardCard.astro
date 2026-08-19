@@ -1,0 +1,35 @@
+---
+/**
+ * word-search-owned composed component — project-constraints.md §3 ("shared/ components compose
+ * ui/ primitives with domain data... only layer allowed to know about boards/tiers/creatures").
+ * The whole card is a real <a> with a descriptive accessible name — project-constraints.md §7
+ * Internal linking (no bare "Play" as the only accessible text).
+ */
+
+import Card from "@shared/ui/Card.astro";
+import type { Board } from "@word-search/config/boards";
+
+interface Props {
+  board: Board;
+}
+
+const { board } = Astro.props;
+---
+
+<a
+  href={`/word-search/${board.slug}`}
+  aria-label={`Play ${board.name} word search`}
+  class="block group rounded-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+>
+  <Card class="transition-transform duration-150 group-hover:-translate-y-0.5">
+    <div class="flex flex-col gap-2">
+      <span
+        class="h-1.5 w-10 rounded-badge"
+        style={`background-color: var(${board.accentVar})`}
+        aria-hidden="true"
+      />
+      <h3 class="font-display text-lg text-text">{board.name}</h3>
+      <p class="text-sm text-text-muted">{board.creatureCategory}</p>
+    </div>
+  </Card>
+</a>

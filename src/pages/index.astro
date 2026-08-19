@@ -1,11 +1,20 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+/**
+ * Thin route file only — project-constraints.md §3. Renders word-search's HomeView directly, per
+ * architecture-multigame-structure.md §9 — this file IS the canonical URL for that content until
+ * game #2's hub cutover.
+ */
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import PageShell from "@shared/layout/PageShell.astro";
+import HomeView from "@word-search/components/views/HomeView.astro";
+import { site } from "@shared/config/site";
+
+const seo = {
+  title: site.name,
+  description: site.description,
+};
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<PageShell seo={seo} activeGameSlug="word-search">
+  <HomeView />
+</PageShell>

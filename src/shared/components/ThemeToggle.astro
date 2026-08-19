@@ -1,0 +1,29 @@
+---
+/**
+ * Composes shared/ui/Toggle.astro for the light/dark switch — project-constraints.md §4 ("Toggle
+ * persisted per user"). Writes localStorage["mythic_theme"] — the exact key PageShell.astro's
+ * inline pre-paint script reads (see that file). This component is the piece that was missing —
+ * without it, nothing ever sets that key.
+ */
+
+import Toggle from "@shared/ui/Toggle.astro";
+---
+
+<div id="ws-theme-toggle">
+  <Toggle id="theme-toggle-input" label="Light mode" />
+</div>
+
+<script>
+  const wrapper = document.getElementById("ws-theme-toggle");
+  const input = wrapper?.querySelector<HTMLInputElement>("#theme-toggle-input");
+
+  if (input) {
+    input.checked = document.documentElement.getAttribute("data-theme") === "light";
+
+    input.addEventListener("change", () => {
+      const isLight = input.checked;
+      document.documentElement.setAttribute("data-theme", isLight ? "light" : "dark");
+      localStorage.setItem("mythic_theme", isLight ? "light" : "dark");
+    });
+  }
+</script>

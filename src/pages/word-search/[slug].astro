@@ -1,0 +1,37 @@
+---
+/**
+ * FIX for GetStaticPathsRequired: static output requires getStaticPaths() on every dynamic route
+ * (see explanation above this file, in chat). PLACEHOLDER until the rendering-strategy question
+ * (option A/B/C above) is confirmed — currently just stops the crash and is SEO-safe (real title/
+ * description/canonical via PageShell). Superseded by a real BoardView-wired version once that's
+ * decided — do not build further on top of this file until then.
+ */
+
+import PageShell from "@shared/layout/PageShell.astro";
+import { boards, type Board } from "@word-search/config/boards";
+
+export function getStaticPaths() {
+  return boards.map((board) => ({
+    params: { slug: board.slug },
+    props: { board },
+  }));
+}
+
+interface Props {
+  board: Board;
+}
+
+const { board } = Astro.props;
+
+const seo = {
+  title: board.name,
+  description: `Play today's ${board.name} word search and reveal a hidden ${board.creatureCategory.toLowerCase()} creature.`,
+};
+---
+
+<PageShell seo={seo} activeGameSlug="word-search">
+  <div class="mx-auto max-w-5xl px-4 py-16 text-center">
+    <h1 class="font-display text-3xl text-text">{board.name}</h1>
+    <p class="mt-2 text-text-muted">Full gameplay is coming soon — check back shortly.</p>
+  </div>
+</PageShell>

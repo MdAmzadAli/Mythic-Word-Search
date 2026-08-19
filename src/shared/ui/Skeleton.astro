@@ -1,0 +1,14 @@
+---
+/**
+ * Generic loading placeholder — project-constraints.md §3 ui/ primitive, and §2 Performance
+ * (avoid layout shift while data loads). Will be used by BoardView's loading state once built.
+ */
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = "" } = Astro.props;
+---
+
+<div class={`animate-pulse rounded-card bg-surface ${className}`} aria-hidden="true" />

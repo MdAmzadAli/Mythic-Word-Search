@@ -1,0 +1,54 @@
+/*
+ * Per-board word-found keyframes — word-search-owned (project-constraints.md §3 / blueprint.md §6.2
+ * asset-split decision). Applied via `data-anim="<key>"` on the found tile, NOT per-board file
+ * splitting — only the SOUND files are real per-board assets (public/sfx/word-search/<slug>/).
+ * Imported only within word-search's own layout/view entry points — never globally
+ * (architecture-multigame-structure.md §6).
+ */
+
+@keyframes burn {
+  0% { transform: scale(1); filter: brightness(1) saturate(1); }
+  40% { transform: scale(1.08); filter: brightness(1.4) saturate(1.6); }
+  100% { transform: scale(1); filter: brightness(1) saturate(1); }
+}
+
+@keyframes ripple {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--board-tide) 45%, transparent); }
+  100% { box-shadow: 0 0 0 12px color-mix(in oklch, var(--board-tide) 0%, transparent); }
+}
+
+@keyframes leaf-glow {
+  0% { filter: drop-shadow(0 0 0 transparent); }
+  50% { filter: drop-shadow(0 0 6px var(--board-grove)); }
+  100% { filter: drop-shadow(0 0 0 transparent); }
+}
+
+@keyframes star-streak {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  50% { transform: translateY(-2px) scale(1.1); opacity: 0.85; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* Golden word — universal across boards, per blueprint.md §6.2 ("stays universal — it's the
+   rare-event hook, not board flavor"). Uses --color-accent, not a tier color: theme.css already
+   names this token for exactly this ("legendary glow" is in its own comment), and tier colors no
+   longer exist as CSS vars per blueprint.md §7.1 — see config/tiers.ts. */
+@keyframes golden-burst {
+  0% { transform: scale(1); filter: brightness(1); }
+  35% { transform: scale(1.18); filter: brightness(1.8) drop-shadow(0 0 10px var(--color-accent)); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+
+[data-anim="burn"].is-found { animation: burn 420ms ease-out; }
+[data-anim="ripple"].is-found { animation: ripple 500ms ease-out; }
+[data-anim="leaf-glow"].is-found { animation: leaf-glow 480ms ease-out; }
+[data-anim="star-streak"].is-found { animation: star-streak 420ms ease-out; }
+[data-golden="true"].is-found { animation: golden-burst 600ms ease-out; }
+
+/* project-constraints.md §2 Animation: honor prefers-reduced-motion on every animation */
+@media (prefers-reduced-motion: reduce) {
+  [data-anim].is-found,
+  [data-golden="true"].is-found {
+    animation: none;
+  }
+}

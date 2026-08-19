@@ -1,0 +1,8 @@
+# project-constraints.md §7 — allows crawling of all public pages, points to sitemap,
+# disallows admin/internal + API routes.
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /profile
+
+Sitemap: https://mythicwordsearch.com/sitemap-index.xml

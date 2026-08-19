@@ -1,0 +1,27 @@
+---
+/**
+ * Generic, game-agnostic primitive — project-constraints.md §3. No domain props (no `tier`/`board`
+ * baked in) — word-search's own composed components (BoardCard, TierBadge, etc., in
+ * games/word-search/components/shared/) wrap this with domain data, per that section's layering rule.
+ */
+
+interface Props {
+  as?: "div" | "article" | "section";
+  class?: string;
+  padded?: boolean;
+}
+
+const { as: Tag = "div", class: className = "", padded = true } = Astro.props;
+
+const classes = [
+  "rounded-card bg-surface border border-border shadow-card",
+  padded ? "p-4 sm:p-5" : "",
+  className,
+]
+  .filter(Boolean)
+  .join(" ");
+---
+
+<Tag class={classes}>
+  <slot />
+</Tag>
